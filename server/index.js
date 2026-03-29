@@ -23,6 +23,10 @@ app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
 app.use(express.json());
 app.use('/uploads', express.static(join(__dirname, 'uploads')));
 
+app.get("/", (req, res) => {
+  res.send("Social Network API is running 🚀");
+});
+
 // API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/posts', postRoutes);
